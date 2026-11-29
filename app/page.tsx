@@ -1210,7 +1210,7 @@ export default function Home() {
                     onChange={e => setWhatsappOrderUpdates(e.target.checked)}
                     style={{ marginTop: "3px", accentColor: gold }}
                   />
-                  <span>Send my order confirmation and order updates on WhatsApp. I agree that The Club Boils may message me about this order.</span>
+                  <span>Send my order confirmation on WhatsApp. I agree that The Club Boils may message me about this order.</span>
                 </label>
                 <div>
                   <label style={labelStyle}>Email <span style={{ fontWeight: "400", textTransform: "none" as const, letterSpacing: 0 }}>(optional)</span></label>
