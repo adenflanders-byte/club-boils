@@ -151,7 +151,7 @@ async function sendWhatsAppOrderConfirmation(order: NewOrderNotification): Promi
     return;
   }
 
-  const digits = order.phone.replace(/\\D/g, "");
+  const digits = order.phone.replace(/\D/g, "");
   const recipient = digits.startsWith("1868") ? digits : digits.startsWith("868") ? `1${digits}` : null;
   if (!recipient) {
     console.warn("[whatsapp-order] customer phone is not a Trinidad & Tobago number");
