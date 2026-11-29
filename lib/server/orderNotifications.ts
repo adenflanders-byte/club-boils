@@ -4,6 +4,7 @@ export interface NewOrderNotification {
   orderNumber: string;
   name: string;
   phone: string;
+  whatsappOrderUpdates: boolean;
   customerEmail: string | null;
   fulfilment: string;
   address: string | null;
@@ -30,6 +31,7 @@ export function notificationFromOrderRow(row: Record<string, unknown>): NewOrder
     orderNumber: text(row.order_number),
     name: text(row.name),
     phone: text(row.phone),
+    whatsappOrderUpdates: row.whatsapp_order_updates_opt_in === true,
     customerEmail: text(row.email) || null,
     fulfilment: text(row.fulfilment_type || row.fulfillment),
     address: text(row.address) || null,
@@ -137,7 +139,64 @@ export function buildOrderNotificationEmail(order: NewOrderNotification) {
   return { subject, text: plainText, html };
 }
 
+async function sendWhatsAppOrderConfirmation(order: NewOrderNotification): Promise<void> {
+  if (!order.whatsappOrderUpdates) return;
+
+  const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const templateName = process.env.WHATSAPP_ORDER_TEMPLATE_NAME || "club_boils_order_confirmation";
+  const language = process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en_US";
+  if (!accessToken || !phoneNumberId) {
+    console.warn("[whatsapp-order] WhatsApp credentials are not configured");
+    return;
+  }
+
+  const digits = order.phone.replace(/\\D/g, "");
+  const recipient = digits.startsWith("1868") ? digits : digits.startsWith("868") ? `1${digits}` : null;
+  if (!recipient) {
+    console.warn("[whatsapp-order] customer phone is not a Trinidad & Tobago number");
+    return;
+  }
+
+  try {
+    const version = process.env.WHATSAPP_GRAPH_API_VERSION || "v27.0";
+    const response = await fetch(`https://graph.facebook.com/${version}/${phoneNumberId}/messages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: recipient,
+        type: "template",
+        template: {
+          name: templateName,
+          language: { code: language },
+          components: [{
+            type: "body",
+            parameters: [
+              { type: "text", text: order.fulfilment === "delivery" ? "delivery" : "pickup" },
+              { type: "text", text: fulfilmentDate(order.scheduledDate) },
+              { type: "text", text: order.orderNumber },
+            ],
+          }],
+        },
+      }),
+    });
+
+    if (!response.ok) {
+      console.error("[whatsapp-order] provider rejected confirmation", response.status);
+    }
+  } catch {
+    console.error("[whatsapp-order] failed to send confirmation");
+  }
+}
+
 export async function sendNewOrderNotification(order: NewOrderNotification): Promise<void> {
+  await sendWhatsAppOrderConfirmation(order);
+
   const apiKey = process.env.RESEND_API_KEY;
   const recipient = process.env.ORDER_NOTIFICATION_EMAIL;
   if (!apiKey || !recipient) {
