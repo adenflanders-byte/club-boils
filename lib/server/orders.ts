@@ -110,7 +110,14 @@ function customerFields(body: Record<string, unknown>, emailRequired: boolean) {
   if (emailRequired && !emailRaw) throw new HttpError(400, "Please enter your email address for your receipt.");
   const idempotencyKey = typeof body.idempotencyKey === "string" && IDEMPOTENCY_RE.test(body.idempotencyKey) ? body.idempotencyKey : null;
   if (!idempotencyKey) throw new HttpError(400, "Invalid request. Please refresh the page and try again.");
-  return { name, phone, email: emailRaw || null, notes: cleanText(body.notes, LIMITS.notes), idempotencyKey };
+  return {
+    name,
+    phone,
+    email: emailRaw || null,
+    notes: cleanText(body.notes, LIMITS.notes),
+    idempotencyKey,
+    whatsappOrderUpdates: body.whatsappOrderUpdates === true,
+  };
 }
 
 function heatFrom(value: unknown): string | null {
@@ -173,7 +180,10 @@ export async function placeRegularOrder(body: Record<string, unknown>): Promise<
     subtotal: priced.subtotal, delivery_fee: deliveryFee, service_fee: 0, total: priced.total,
     items: priced.lines, menu_version: MENU_VERSION,
     status: "new", payment_method: paymentMethod, payment_status: initialPaymentStatus(paymentMethod), amount_paid: 0,
-    scheduled_fulfilment_date: slot.date, idempotency_key: c.idempotencyKey,
+    scheduled_fulfilment_date: slot.date,
+    whatsapp_order_updates_opt_in: c.whatsappOrderUpdates,
+    whatsapp_order_updates_opted_in_at: c.whatsappOrderUpdates ? new Date().toISOString() : null,
+    idempotency_key: c.idempotencyKey,
   }, c.idempotencyKey);
 }
 
