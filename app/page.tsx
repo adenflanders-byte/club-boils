@@ -101,6 +101,7 @@ export default function Home() {
   const [openDays, setOpenDays] = useState({ thursday: true, friday: true, saturday: false });
   const [name,    setName]    = useState("");
   const [phone,   setPhone]   = useState("");
+  const [whatsappOrderUpdates, setWhatsappOrderUpdates] = useState(false);
   const [email,   setEmail]   = useState("");
   const [address, setAddress] = useState("");
   const [notes,   setNotes]   = useState("");
@@ -377,6 +378,7 @@ export default function Home() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name, phone, email, notes, fulfillment, address, deliveryArea, deliveryAcknowledged,
+          whatsappOrderUpdates,
           paymentMethod: paymentMethod === "bank" ? "bank_transfer" : "cash_on_delivery",
           orderDay, heat: heatLabel?.toLowerCase(),
           lines: cart.map(item => ({ ...item.line, quantity: item.quantity })),
@@ -1201,6 +1203,15 @@ export default function Home() {
                   <label style={labelStyle}>Phone Number *</label>
                   <input type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="868-000-0000" style={inputStyle} />
                 </div>
+                <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: muted, fontSize: "13px", lineHeight: 1.5, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={whatsappOrderUpdates}
+                    onChange={e => setWhatsappOrderUpdates(e.target.checked)}
+                    style={{ marginTop: "3px", accentColor: gold }}
+                  />
+                  <span>Send my order confirmation and order updates on WhatsApp. I agree that The Club Boils may message me about this order.</span>
+                </label>
                 <div>
                   <label style={labelStyle}>Email <span style={{ fontWeight: "400", textTransform: "none" as const, letterSpacing: 0 }}>(optional)</span></label>
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="jane@example.com" style={inputStyle} />
