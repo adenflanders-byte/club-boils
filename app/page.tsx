@@ -387,7 +387,7 @@ export default function Home() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { setSubmitError(data.error || "Something went wrong. Please call us at 868-293-0570."); }
-      else { setOrderNumber(data.order?.orderNumber || ""); setSubmitted(true); setShowCart(false); setCheckoutKey(""); }
+      else { setOrderNumber(data.order?.orderNumber || ""); setSubmitted(true); setShowCart(false); setCheckoutKey(""); setWhatsappOrderUpdates(false); }
     } catch {
       setSubmitError("Could not reach the server. Check your connection and try again — you will not be charged twice.");
     }
