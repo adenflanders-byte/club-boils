@@ -33,14 +33,12 @@ export const SEAFOOD = [
   { id: "shrimp",  emoji: "🦐", label: "Shrimp",          desc: "6 shrimp",  price: 30 },
   { id: "crab",    emoji: "🦀", label: "Snow Crab",       desc: "1 portion", price: 50 },
   { id: "mussels", emoji: "🦪", label: "Mussels",         desc: "1 portion", price: 10 },
-  { id: "squid",   emoji: "🐙", label: "Squid & Octopus", desc: "1 portion", price: 20 },
   { id: "clams",   emoji: "🐚", label: "Clams",           desc: "1 portion", price: 10 },
 ];
 export const DUO_SEAFOOD = [
   { id: "shrimp",  emoji: "🦐", label: "Shrimp",          desc: "12 shrimp",  price: 60  },
   { id: "crab",    emoji: "🦀", label: "Snow Crab",       desc: "2 portions", price: 100 },
   { id: "mussels", emoji: "🦪", label: "Mussels",         desc: "2 portions", price: 20  },
-  { id: "squid",   emoji: "🐙", label: "Squid & Octopus", desc: "2 portions", price: 40  },
   { id: "clams",   emoji: "🐚", label: "Clams",           desc: "2 portions", price: 20  },
 ];
 export const EXTRAS = [
@@ -87,12 +85,12 @@ export const SIMPLE_ITEMS = [
   { id: "combo", name: "Club Ramen Wings Combo", desc: "Shrimp Alfredo Ramen Boil + Wings Boil - the ultimate combo", price: 120, image: "/wings2.jpeg" as string | null, tag: "New" as string | null },
 ];
 export const LOBSTER_PRODUCTS = [
-  { id: "lobster_half",         name: "Half Lobster Boil",           desc: "½ lobster, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce",                    soloPrice: 260, duoPrice: 360, soloPortions: "½ lobster",                         duoPortions: "½ lobster (larger serving)" },
-  { id: "lobster_whole",        name: "Whole Lobster Boil",          desc: "1 whole lobster, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce",              soloPrice: 360, duoPrice: 550, soloPortions: "1 whole lobster",                   duoPortions: "1 whole lobster (larger serving)" },
-  { id: "lobster_shrimp_half",  name: "Shrimp & Half Lobster Boil",  desc: "½ lobster, shrimp, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce",            soloPrice: 290, duoPrice: 460, soloPortions: "½ lobster + 6 shrimp",              duoPortions: "½ lobster + 12 shrimp" },
-  { id: "lobster_shrimp_whole", name: "Shrimp & Whole Lobster Boil", desc: "1 whole lobster, shrimp, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce",      soloPrice: 390, duoPrice: 610, soloPortions: "1 whole lobster + 6 shrimp",        duoPortions: "1 whole lobster + 12 shrimp" },
-  { id: "lobster_loaded_half",  name: "Loaded Half Lobster Boil",    desc: "½ lobster, shrimp, snow crab, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce", soloPrice: 340, duoPrice: 560, soloPortions: "½ lobster + shrimp + snow crab",    duoPortions: "½ lobster + shrimp + snow crab (larger serving)" },
-  { id: "lobster_loaded_whole", name: "Loaded Whole Lobster Boil",   desc: "1 whole lobster, shrimp, snow crab, sausage, boiled egg, clams, mussels, octopi, squid, corn, potatoes & House Butter Sauce", soloPrice: 440, duoPrice: 710, soloPortions: "1 whole lobster + shrimp + snow crab", duoPortions: "1 whole lobster + shrimp + snow crab (larger serving)" },
+  { id: "lobster_half",         name: "Half Lobster Boil",           desc: "½ lobster, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce",                    soloPrice: 260, duoPrice: 360, soloPortions: "½ lobster",                         duoPortions: "½ lobster (larger serving)" },
+  { id: "lobster_whole",        name: "Whole Lobster Boil",          desc: "1 whole lobster, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce",              soloPrice: 360, duoPrice: 550, soloPortions: "1 whole lobster",                   duoPortions: "1 whole lobster (larger serving)" },
+  { id: "lobster_shrimp_half",  name: "Shrimp & Half Lobster Boil",  desc: "½ lobster, shrimp, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce",            soloPrice: 290, duoPrice: 460, soloPortions: "½ lobster + 6 shrimp",              duoPortions: "½ lobster + 12 shrimp" },
+  { id: "lobster_shrimp_whole", name: "Shrimp & Whole Lobster Boil", desc: "1 whole lobster, shrimp, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce",      soloPrice: 390, duoPrice: 610, soloPortions: "1 whole lobster + 6 shrimp",        duoPortions: "1 whole lobster + 12 shrimp" },
+  { id: "lobster_loaded_half",  name: "Loaded Half Lobster Boil",    desc: "½ lobster, shrimp, snow crab, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce", soloPrice: 340, duoPrice: 560, soloPortions: "½ lobster + shrimp + snow crab",    duoPortions: "½ lobster + shrimp + snow crab (larger serving)" },
+  { id: "lobster_loaded_whole", name: "Loaded Whole Lobster Boil",   desc: "1 whole lobster, shrimp, snow crab, sausage, boiled egg, clams, mussels, corn, potatoes & House Butter Sauce", soloPrice: 440, duoPrice: 710, soloPortions: "1 whole lobster + shrimp + snow crab", duoPortions: "1 whole lobster + shrimp + snow crab (larger serving)" },
 ];
 
 // ΓöÇΓöÇ The orderable catalogue (derived from the lists above) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
