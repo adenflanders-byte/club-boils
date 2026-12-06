@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import {
-  SEAFOOD, DUO_SEAFOOD, ADDON_EXTRAS, HEATS, SOLO_OPTIONS, DUO_OPTIONS, SIMPLE_ITEMS,
+  SEAFOOD, DUO_INGREDIENTS, ADDON_EXTRAS, HEATS, SOLO_OPTIONS, DUO_OPTIONS, SIMPLE_ITEMS,
   LOBSTER_PRODUCTS, BUILD_BASE, DELIVERY_FEE, type LineInput,
 } from "@/lib/menu";
 import { BANK_DETAILS } from "@/lib/payments";
@@ -324,19 +324,19 @@ export default function Home() {
 
   function calcDuoBuildPrice(s: string[], addons: Record<string, number>) {
     return DUO_BASE
-      + s.reduce((sum, id) => sum + (DUO_SEAFOOD.find(x => x.id === id)?.price ?? 0), 0)
+      + s.reduce((sum, id) => sum + (DUO_INGREDIENTS.find(x => x.id === id)?.price ?? 0), 0)
       + addonTotal(addons);
   }
 
   function addDuoBuildToCart() {
-    if (duoBuildSeafood.length === 0) { alert("Please pick at least one seafood item."); return; }
+    if (duoBuildSeafood.length === 0) { alert("Please pick at least one ingredient."); return; }
     if (!duoBuildHeat) { alert("Please choose a heat level."); return; }
-    const seafoodLabels = duoBuildSeafood.map(id => DUO_SEAFOOD.find(x => x.id === id)?.label).join(", ");
+    const ingredientLabels = duoBuildSeafood.map(id => DUO_INGREDIENTS.find(x => x.id === id)?.label).join(", ");
     const activeExtras = ADDON_EXTRAS.filter(e => (duoBuildAddons[e.id] || 0) > 0)
       .map(e => ({ id: e.id, label: e.label, desc: e.desc, qty: duoBuildAddons[e.id], unitPrice: e.unitPrice }));
     const extraLabels = activeExtras.map(e => `${e.qty}x ${e.label} (${e.desc})`).join(", ");
     const heatLabel     = HEATS.find(h => h.id === duoBuildHeat)?.label ?? "";
-    const desc = `${seafoodLabels}${extraLabels ? ` + ${extraLabels}` : ""} - ${heatLabel} (Duo)`;
+    const desc = `${ingredientLabels}${extraLabels ? ` + ${extraLabels}` : ""} - ${heatLabel} (Duo)`;
     addToCart({ id: `duo-build-${Date.now()}`, name: "Build Your Own Boil (Duo)", description: desc, price: calcDuoBuildPrice(duoBuildSeafood, duoBuildAddons), extras: activeExtras,
       line: { itemId: "build_duo", seafood: duoBuildSeafood, addons: Object.fromEntries(activeExtras.map(e => [e.id, e.qty])), heat: duoBuildHeat } });
     setDuoBuildSeafood([]); setDuoBuildAddons({}); setDuoBuildHeat(""); setShowDuoBuild(false);
@@ -1050,9 +1050,9 @@ export default function Home() {
                         </div>
                       </div>
                       <div>
-                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase" as const, color: gold, marginBottom: "12px" }}>Step 2 — Pick Seafood (prices doubled for duo)</p>
+                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase" as const, color: gold, marginBottom: "12px" }}>Step 2 — Pick Your Ingredients</p>
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "8px" }}>
-                          {DUO_SEAFOOD.map(item => (
+                          {DUO_INGREDIENTS.map(item => (
                             <button key={item.id} onClick={() => toggleDuoBuildSeafood(item.id)} style={toggleBtn(duoBuildSeafood.includes(item.id))}>
                               <span style={{ fontSize: "24px", display: "block", marginBottom: "6px" }}>{item.emoji}</span>
                               <span style={{ display: "block", fontWeight: "700", fontSize: "12px", letterSpacing: "0.04em" }}>{item.label}</span>

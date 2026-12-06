@@ -35,7 +35,7 @@ export const SEAFOOD = [
   { id: "mussels", emoji: "🦪", label: "Mussels",         desc: "1 portion", price: 10 },
   { id: "clams",   emoji: "🐚", label: "Clams",           desc: "1 portion", price: 10 },
 ];
-export const DUO_SEAFOOD = [
+const DUO_SEAFOOD = [
   { id: "shrimp",  emoji: "🦐", label: "Shrimp",          desc: "12 shrimp",  price: 60  },
   { id: "crab",    emoji: "🦀", label: "Snow Crab",       desc: "2 portions", price: 100 },
   { id: "mussels", emoji: "🦪", label: "Mussels",         desc: "2 portions", price: 20  },
@@ -47,12 +47,17 @@ export const EXTRAS = [
   { id: "corn",     emoji: "🌽", label: "Extra Corn",     desc: "1 portion", price: 5  },
   { id: "potatoes", emoji: "🥔", label: "Extra Potatoes", desc: "1 portion", price: 5  },
 ];
-export const DUO_EXTRAS = [
+const DUO_PROTEIN_OPTIONS = [
   { id: "eggs",     emoji: "🥚", label: "Eggs",           desc: "4 pieces",   price: 10 },
   { id: "sausage",  emoji: "🌭", label: "Sausage",        desc: "2 portions", price: 20 },
+];
+export const DUO_INGREDIENTS = [...DUO_SEAFOOD, ...DUO_PROTEIN_OPTIONS];
+export const DUO_SIDE_OPTIONS = [
   { id: "corn",     emoji: "🌽", label: "Extra Corn",     desc: "2 portions", price: 10 },
   { id: "potatoes", emoji: "🥔", label: "Extra Potatoes", desc: "2 portions", price: 10 },
 ];
+// Keep accepting Duo protein selections saved in older carts as extras.
+const DUO_EXTRAS = [...DUO_PROTEIN_OPTIONS, ...DUO_SIDE_OPTIONS];
 
 // ΓöÇΓöÇ Add-ons for Solo, Duo and Lobster boils ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 export const ADDON_EXTRAS = [
@@ -238,12 +243,12 @@ export function priceCart(input: unknown, isAvailable: (item: CatalogItem) => bo
     let extras: PricedLine["extras"] = [];
     let heat: Heat | null = null;
     if (item.kind === "build") {
-      const sfList = item.size === "duo" ? DUO_SEAFOOD : SEAFOOD;
+      const sfList = item.size === "duo" ? DUO_INGREDIENTS : SEAFOOD;
       const exList = item.size === "duo" ? DUO_EXTRAS : EXTRAS;
       const sf = Array.isArray(l.seafood) ? l.seafood : [];
       const ex = Array.isArray(l.extras) ? l.extras : [];
-      if (sf.length === 0) return { ok: false, error: "Pick at least one seafood for Build Your Own.", itemId };
-      if (new Set(sf).size !== sf.length || new Set(ex).size !== ex.length) return { ok: false, error: "Duplicate choices in Build Your Own.", itemId };
+      if (sf.length === 0) return { ok: false, error: item.size === "duo" ? "Pick at least one ingredient for Build Your Own." : "Pick at least one seafood for Build Your Own.", itemId };
+      if (new Set([...sf, ...ex]).size !== sf.length + ex.length) return { ok: false, error: "Duplicate choices in Build Your Own.", itemId };
       for (const id of sf) {
         const s = sfList.find(x => x.id === id);
         if (!s) return { ok: false, error: "Invalid seafood choice.", itemId };

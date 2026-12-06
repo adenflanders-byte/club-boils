@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  priceCart, getCatalogItem, ADDON_EXTRAS, SEAFOOD, DUO_SEAFOOD, EXTRAS, DUO_EXTRAS, HEATS, ALLERGY_WARNING, MAX_ADDON_QTY,
+  priceCart, getCatalogItem, ADDON_EXTRAS, SEAFOOD, DUO_INGREDIENTS, EXTRAS, DUO_SIDE_OPTIONS, HEATS, ALLERGY_WARNING, MAX_ADDON_QTY,
   type LineInput, type PublicMenuItem, type CatalogGroup,
 } from "@/lib/menu";
 import { BANK_DETAILS, PROOF_OF_PAYMENT_TEXT, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentMethod, type PaymentStatus } from "@/lib/payments";
@@ -489,14 +489,14 @@ export default function EventOrdering({ slug }: { slug: string }) {
 
       {building && (() => {
         const duo = building.itemId === "build_duo";
-        const sf = duo ? DUO_SEAFOOD : SEAFOOD, ex = duo ? DUO_EXTRAS : EXTRAS;
+        const sf = duo ? DUO_INGREDIENTS : SEAFOOD, ex = duo ? DUO_SIDE_OPTIONS : EXTRAS;
         const toggle = (k: "seafood" | "extras", id: string) => setBuilding(b => b && ({ ...b, [k]: b[k].includes(id) ? b[k].filter(x => x !== id) : [...b[k], id] }));
         const preview = priceCart([{ itemId: building.itemId, quantity: 1, seafood: building.seafood, extras: building.extras, heat: building.heat || undefined }], () => true);
         const base = getCatalogItem(building.itemId)!.basePrice;
         const est = base + building.seafood.reduce((s, id) => s + (sf.find(x => x.id === id)?.price ?? 0), 0) + building.extras.reduce((s, id) => s + (ex.find(x => x.id === id)?.price ?? 0), 0);
         return (
           <Sheet title={duo ? "Build Your Own Boil (Duo)" : "Build Your Own Boil"} onClose={() => setBuilding(null)}>
-            <p className="ev-label">Seafood (pick at least one)</p>
+            <p className="ev-label">{duo ? "Ingredients" : "Seafood"} (pick at least one)</p>
             <div className="ev-chips">{sf.map(x => <button key={x.id} className={building.seafood.includes(x.id) ? "on" : ""} onClick={() => toggle("seafood", x.id)}>{x.emoji} {x.label} <small>+TT${x.price}</small></button>)}</div>
             <p className="ev-label">Extras</p>
             <div className="ev-chips">{ex.map(x => <button key={x.id} className={building.extras.includes(x.id) ? "on" : ""} onClick={() => toggle("extras", x.id)}>{x.emoji} {x.label} <small>+TT${x.price}</small></button>)}</div>
@@ -505,7 +505,7 @@ export default function EventOrdering({ slug }: { slug: string }) {
             <button className="ev-btn ev-btn-gold ev-btn-block" disabled={!preview.ok} onClick={() => {
               addLine({ itemId: building.itemId, seafood: building.seafood, extras: building.extras, heat: building.heat });
               setBuilding(null);
-            }}>{preview.ok ? `Add to order — TT$${preview.subtotal}` : `TT$${est} · choose seafood & heat`}</button>
+            }}>{preview.ok ? `Add to order — TT$${preview.subtotal}` : `TT$${est} · choose ${duo ? "ingredients" : "seafood"} & heat`}</button>
           </Sheet>
         );
       })()}
