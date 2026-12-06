@@ -48,7 +48,7 @@ export const EXTRAS = [
   { id: "potatoes", emoji: "🥔", label: "Extra Potatoes", desc: "1 portion", price: 5  },
 ];
 const DUO_PROTEIN_OPTIONS = [
-  { id: "eggs",     emoji: "🥚", label: "Eggs",           desc: "4 pieces",   price: 10 },
+  { id: "eggs",     emoji: "🥚", label: "Eggs",           desc: "2 pieces",   price: 10 },
   { id: "sausage",  emoji: "🌭", label: "Sausage",        desc: "2 portions", price: 20 },
 ];
 export const DUO_INGREDIENTS = [...DUO_SEAFOOD, ...DUO_PROTEIN_OPTIONS];
